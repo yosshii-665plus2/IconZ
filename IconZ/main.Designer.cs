@@ -1,6 +1,6 @@
 ﻿namespace IconZ
 {
-    partial class UserControl1
+    partial class main
     {
         /// <summary> 
         /// 必要なデザイナー変数です。
@@ -13,13 +13,6 @@
         /// <param name="disposing">マネージド リソースを破棄する場合は true を指定し、その他の場合は false を指定します。</param>
         protected override void Dispose(bool disposing)
         {
-            if (anime_timer != null)
-            {
-                anime_timer.Stop();
-                anime_timer.Tick -= anime_timer_Tick;
-                anime_timer.Dispose();
-            }
-
             if (disposing && (components != null))
             {
                 components.Dispose();
@@ -37,13 +30,13 @@
         {
             SuspendLayout();
             // 
-            // UserControl1
+            // UserControl2
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            Name = "UserControl1";
-            Size = new Size(700, 397);
-            Load += UserControl1_Load;
+            Name = "UserControl2";
+            Size = new Size(700, 518);
+            Load += UserControl2_Load;
             ResumeLayout(false);
         }
 

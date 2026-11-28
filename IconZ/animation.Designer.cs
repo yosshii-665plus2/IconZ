@@ -1,6 +1,6 @@
 ﻿namespace IconZ
 {
-    partial class UserControl2
+    partial class animation
     {
         /// <summary> 
         /// 必要なデザイナー変数です。
@@ -30,13 +30,13 @@
         {
             SuspendLayout();
             // 
-            // UserControl2
+            // UserControl1
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            Name = "UserControl2";
-            Size = new Size(700, 518);
-            Load += UserControl2_Load;
+            Name = "UserControl1";
+            Size = new Size(700, 397);
+            Load += UserControl1_Load;
             ResumeLayout(false);
         }
 
