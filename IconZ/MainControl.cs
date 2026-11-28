@@ -18,7 +18,7 @@ namespace IconZ
 
         }
 
-        private void UserControl2_Load(object sender, EventArgs e)
+        private void MainControl_Load(object sender, EventArgs e)
         {
 
         }

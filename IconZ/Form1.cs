@@ -3,7 +3,7 @@ namespace IconZ
     public partial class Form1 : Form
     {
         Animation? opening = new Animation();
-        MainControl? Main;
+        MainControl? main;
         bool in_opening = true;
         public Form1()
         {
@@ -22,7 +22,7 @@ namespace IconZ
             {
                 in_opening = false;
                 opening.Dispose();
-                Main = new MainControl();
+                main = new MainControl();
             }
         }
     }

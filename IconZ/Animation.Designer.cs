@@ -34,9 +34,9 @@
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            Name = "animation";
+            Name = "Animation";
             Size = new Size(700, 397);
-            Load += UserControl1_Load;
+            Load += Animation_Load;
             ResumeLayout(false);
         }
 

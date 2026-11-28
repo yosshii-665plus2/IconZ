@@ -36,7 +36,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             Name = "MainControl";
             Size = new Size(700, 518);
-            Load += UserControl2_Load;
+            Load += MainControl_Load;
             ResumeLayout(false);
         }
 

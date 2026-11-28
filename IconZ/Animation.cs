@@ -81,7 +81,7 @@
             return dots.ToArray();
         }
 
-        private void UserControl1_Load(object sender, EventArgs e)
+        private void Animation_Load(object sender, EventArgs e)
         {
         }
 
