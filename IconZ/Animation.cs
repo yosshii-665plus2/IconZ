@@ -1,6 +1,6 @@
 ﻿namespace IconZ
 {
-    public partial class animation : UserControl
+    public partial class Animation : UserControl
     {
         private readonly System.Windows.Forms.Timer anime_timer;
         private double time = 0;
@@ -9,7 +9,7 @@
 
         public Action endsine;
 
-        public animation()
+        public Animation()
         {
             InitializeComponent();
             this.DoubleBuffered = true;

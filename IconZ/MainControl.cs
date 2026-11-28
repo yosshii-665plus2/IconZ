@@ -8,9 +8,9 @@ using System.Windows.Forms;
 
 namespace IconZ
 {
-    public partial class main : UserControl
+    public partial class MainControl : UserControl
     {
-        public main()
+        public MainControl()
         {
             InitializeComponent();
             this.DoubleBuffered = true;

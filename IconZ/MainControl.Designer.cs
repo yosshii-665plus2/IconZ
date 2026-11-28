@@ -1,6 +1,6 @@
 ﻿namespace IconZ
 {
-    partial class main
+    partial class MainControl
     {
         /// <summary> 
         /// 必要なデザイナー変数です。
@@ -34,7 +34,7 @@
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            Name = "UserControl2";
+            Name = "MainControl";
             Size = new Size(700, 518);
             Load += UserControl2_Load;
             ResumeLayout(false);
