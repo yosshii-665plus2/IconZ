@@ -14,7 +14,6 @@ namespace IconZ
         {
             InitializeComponent();
             this.DoubleBuffered = true;
-            this.ClientSize = new Size(600, 500);
 
         }
 

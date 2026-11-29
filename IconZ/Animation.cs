@@ -13,7 +13,6 @@
         {
             InitializeComponent();
             this.DoubleBuffered = true;
-            this.ClientSize = new Size(600, 500);
             components ??= new System.ComponentModel.Container();
             anime_timer = new System.Windows.Forms.Timer(components)
             {
@@ -42,7 +41,7 @@
 
         protected override void OnPaint(PaintEventArgs e)
         {
-            var dots = make_dots(0.3f,9,9);
+            var dots = make_dots(0.3f,9,9,45);
 
             using (var brush = new SolidBrush(Color.Black))
             {
@@ -59,10 +58,9 @@
                 e.Graphics.DrawString(a.ToString() + " " + b.ToString(), font, brush, 10f, 250f);
             }
         }
-        private PointF[] make_dots(float curve, float x_0, float y_0)
+        private PointF[] make_dots(float curve, float x_0, float y_0,float theta)
         {
             const int t = 100;
-            float theta = 45;
 
             List<PointF> dots = [];
             bool go = false;
@@ -87,7 +85,8 @@
 
         private void anime_timer_Tick(object? sender, EventArgs e)
         {
-            if (time > 1000) endsine.Invoke();
+            time += 0.016;
+            if (time > 100) endsine.Invoke();
         }
     }
 }
