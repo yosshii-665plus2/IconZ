@@ -41,6 +41,8 @@
 
         protected override void OnPaint(PaintEventArgs e)
         {
+            base.OnPaint(e);
+            e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
             var dots = make_dots(-0.03f, 150, 200, 45);
 
             using (var brush = new SolidBrush(Color.Black))
@@ -49,8 +51,6 @@
             }
 
 
-            base.OnPaint(e);
-            e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
 
             using (var font = new Font("Meiryo UI", 12f, FontStyle.Bold))
             using (var brush = new SolidBrush(Color.Black))
@@ -77,7 +77,6 @@
             }
             double f_dassh_cross_arg(float i)
             {
-                if (curve == 0 || i == 0) return Math.Atan2(double.PositiveInfinity, double.Epsilon);
                 double a = curve / 10 * 2 * i;
                 double ans = -1 / a;
                 return Math.Atan2(-1, a);
@@ -90,8 +89,8 @@
                 {
                     PointF dot = new PointF(x_0, y_0);
 
-                    dot.X += i*2 * (float)Math.Cos(2 * Math.PI * theta / 360) + f(i) * (float)Math.Sin(2 * Math.PI * theta / 360);
-                    dot.Y += f(i) * (float)Math.Cos(2 * Math.PI * theta / 360) + i*2 * (float)Math.Sin(2 * Math.PI * theta / 360);
+                    dot.X += i * (float)Math.Cos(2 * Math.PI * theta / 360) + f(i) * (float)Math.Sin(2 * Math.PI * theta / 360);
+                    dot.Y += f(i) * (float)Math.Cos(2 * Math.PI * theta / 360) + i * (float)Math.Sin(2 * Math.PI * theta / 360);
 
                     dot.X += (go ? 1 : -1) * wide_coef(i) * (float)Math.Cos(2 * Math.PI * theta / 360 + f_dassh_cross_arg(i));
                     dot.Y += (go ? 1 : -1) * wide_coef(i) * (float)Math.Sin(2 * Math.PI * theta / 360 + f_dassh_cross_arg(i));
@@ -102,8 +101,8 @@
             for (int i = 0; i < 180; i++)
             {
                 PointF dot = new PointF(x_0, y_0);
-                dot.X += -1 * wide_coef(0) * (float)Math.Cos(2 * Math.PI * (theta + i+90) / 360);
-                dot.Y += -1 * wide_coef(0) * (float)Math.Sin(2 * Math.PI * (theta + i+90) / 360);
+                dot.X += wide_coef(0) * (float)Math.Cos(2 * Math.PI * (theta + i + 90) / 360);
+                dot.Y += wide_coef(0) * (float)Math.Sin(2 * Math.PI * (theta + i + 90) / 360);
                 dots.Add(dot);
             }
             return dots.ToArray();
