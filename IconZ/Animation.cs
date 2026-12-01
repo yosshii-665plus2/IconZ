@@ -42,8 +42,16 @@
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);
+
+
+
+
+
+
+
+
             e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
-            var dots = make_dots(-0.03f, 150, 200, 45);
+            var dots = make_dots(-0.03f, 600,300, -(float)time*45);
 
             using (var brush = new SolidBrush(Color.Black))
             {
@@ -85,12 +93,12 @@
             {
 
                 go = !go;
-                for (int i = (go ? 0 : dot_Quan - 1); go ? (i < dot_Quan) : (i >= 0); i = (go ? i + 1 : i - 1))
+                for (int i = (go ? 0 : dot_Quan - 1); go ? (i < dot_Quan) : (i >= 0); i = (go ? i + 8 : i - 8))
                 {
                     PointF dot = new PointF(x_0, y_0);
 
-                    dot.X += i * (float)Math.Cos(2 * Math.PI * theta / 360) + f(i) * (float)Math.Sin(2 * Math.PI * theta / 360);
-                    dot.Y += f(i) * (float)Math.Cos(2 * Math.PI * theta / 360) + i * (float)Math.Sin(2 * Math.PI * theta / 360);
+                    dot.X += i*2 * (float)Math.Cos(2 * Math.PI * theta / 360) - f(i) * (float)Math.Sin(2 * Math.PI * theta / 360);
+                    dot.Y += f(i) * (float)Math.Cos(2 * Math.PI * theta / 360) + i*2 * (float)Math.Sin(2 * Math.PI * theta / 360);
 
                     dot.X += (go ? 1 : -1) * wide_coef(i) * (float)Math.Cos(2 * Math.PI * theta / 360 + f_dassh_cross_arg(i));
                     dot.Y += (go ? 1 : -1) * wide_coef(i) * (float)Math.Sin(2 * Math.PI * theta / 360 + f_dassh_cross_arg(i));
@@ -114,9 +122,9 @@
 
         private void anime_timer_Tick(object? sender, EventArgs e)
         {
-            //time += 0.016;
+            time += 0.016;
             this.Invalidate();
-            if (time > 1.6) endsine.Invoke();
+            //if (time > 1.6) endsine.Invoke();
         }
     }
 }
